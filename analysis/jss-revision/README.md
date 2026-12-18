@@ -40,19 +40,38 @@ a separate process, as in `run_all.sh`.
 
 | Order | Script | Writes | Paper |
 |---|---|---|---|
-| 1 | `recompute_2025.py` | `data/coverage_2025.csv`, `cache/run2025/` | Sec. 4.2, the initial study recomputed with the corrected tool; the 2025 values compared in Sec. 5.4 and 5.5 |
-| 2 | `main_campaign.py` | `data/runs_main.csv`, `cache/elements_allocation.pkl` | Opening of Sec. 5 (integrity of the 120 executions); Sec. 5.1 (tests, HTTP calls, replay time, search requests); Sec. 5.2 (Spearman table); Sec. 5.3 (coverage and A12 tables); comparison with the recomputed 2025 study (Sec. 4.2) |
+| 1 | `recompute_2025.py` | `data/coverage_2025.csv`, `cache/run2025/` | Sec. 6 (first lesson), the pilot study recomputed with the corrected tool |
+| 2 | `main_campaign.py` | `data/runs_main.csv`, `cache/elements_allocation.pkl` | Opening of Sec. 5 (integrity of the 120 executions); Sec. 5.1 (tests, HTTP calls, replay time, search requests); Sec. 5.2 (Spearman table); Sec. 5.3 (coverage and A12 tables) |
 | 3 | `element_allocation.py` | `data/elements_<criterion>.csv` | Sec. 5.3 and 5.4: elements covered per technique, allocation of the search requests per operation and HTTP method |
-| 4 | `rq1_suite_size.py` | `data/rq1_suite_size.csv` | Sec. 5.1, RQ1 table (lines of code, assertions, block-aware check); definitions in Sec. 4.8 |
-| 5 | `block_sensitivity.py` | — | Sec. 4.10, the block-aware sensitivity analysis (Friedman and pairwise Wilcoxon); marked pairs of the A12 table in Sec. 5.3; Sec. 5.5 (run with `runs_low_budget.csv`) |
-| 6 | `rbpc_assertions.py` | `data/rbpc_assertions.csv` | Sec. 5.4, list operations: item properties are covered only when a kept test read a non-empty list (main campaign and 2025) |
-| 7 | `inep_search.py` | `data/inep_search.csv` | Sec. 5.4 and 5.5, calls to the `/inep/{inep}` lists during the search |
-| 8 | `inep_lists.py` | — | Sec. 5.4, list lengths behind MIO's coverage of the `/inep/{inep}` lists |
-| 9 | `rbpc_sensitivity.py` | `data/rbpc_sensitivity.csv` | Sec. 5.4, RBPC computed from the responses of the re-executed suites and decomposition by list groups; Sec. 7, construct validity |
-| 10 | `rbpc_differences.py` | — | Sec. 5.4, properties covered during the search but not observed in the re-execution (batch-error responses) |
+| 4 | `rq1_suite_size.py` | `data/rq1_suite_size.csv` | Sec. 5.1, RQ1 table (lines of code, assertions, block-aware check); definitions in Sec. 4.7 |
+| 5 | `block_sensitivity.py` | — | Sec. 4.8, the block-aware sensitivity analysis (Friedman and pairwise Wilcoxon); marked pairs of the A12 table in Sec. 5.3; Sec. 5.5 (run with `runs_low_budget.csv`) |
+| 6 | `rbpc_assertions.py` | `data/rbpc_assertions.csv` | Sec. 5.4.1, list operations: item properties are covered only when a kept test read a non-empty list (main campaign and pilot study) |
+| 7 | `inep_search.py` | `data/inep_search.csv` | Sec. 5.4.1 and 5.5, calls to the `/inep/{inep}` lists during the search |
+| 8 | `inep_lists.py` | — | Sec. 5.4.1, list lengths behind MIO's coverage of the `/inep/{inep}` lists |
+| 9 | `rbpc_sensitivity.py` | `data/rbpc_sensitivity.csv` | Sec. 4.7 and 5.4.1, RBPC computed from the responses of the re-executed suites and decomposition by list groups; Sec. 7, construct validity |
+| 10 | `rbpc_differences.py` | — | Sec. 5.4.1, properties covered during the search but not observed in the re-execution (batch-error responses) |
 | 11 | `low_budget.py` | `data/runs_low_budget.csv` | Sec. 5.5, the low-budget table and text (integrity, comparison among techniques, paired comparison with the main campaign, comparison with 2025, list operations) |
 | 12 | `rpvc_post_low_budget.py` | — | Sec. 5.4 (POST calls and RPVC) and Sec. 5.5 (RPVC and POST calls at low budget) |
-| 13 | `excluded_operations.py` | — | Sec. 4.5, static analysis of whether the findings of Sec. 5.6 can occur in the 39 excluded operations |
-| 14 | `coverage_figure.py` | `output/fig-coverage-2026.pdf` and `.png` | Sec. 5.3, the coverage figure |
+| 13 | `excluded_operations.py` | — | Sec. 5.6, static analysis of whether the findings can occur in the 39 excluded operations |
+| 14 | `coverage_figure.py` | `output/fig-coverage-2026.pdf` and `.png` | Sec. 5.3, Figure 4 |
+| 15 | `rq2_figure.py` | `output/rq2-figure/` | Sec. 5.2, Figure 3 (test count and coverage) |
+| 16 | `low_budget_figures.py` | `output/low-budget-figures/` | Sec. 5.5, Figures 5 and 6 (low-budget coverage and paired differences) |
 
-Section numbers refer to the revised manuscript.
+Section and figure numbers refer to the revised manuscript. Scripts 15 and 16 also write Portuguese versions of the figures and a manifest with the SHA-256 of their inputs and outputs.
+
+## Operation scope
+
+`data/operation_scope.json` records every operation in the archived specification,
+its tag, whether it belongs to the evaluated subset, and its input counts. The
+source document and its SHA-256 are recorded in the file. Local JSON references
+were resolved before applying `operation_inputs` and `request_body_fields` from
+`tool/coverage_criteria/common.py`. Counts are per operation and follow the RPC
+implementation, including dotted names for nested fields.
+
+The 19 evaluated operations span 14 paths and declare 201 of the API's 351
+inputs, including 158 of its 213 request-body fields. The individual student and
+education-professional POST operations have 36 and 31 body fields, respectively.
+Of the 39 excluded operations, 30 have no request body and nine have between one
+and 20 body fields. These detailed counts are retained here after the manuscript's
+scope subsection was condensed. This static inventory does not imply that the
+excluded operations were executed.

@@ -1,0 +1,277 @@
+{
+  "status": "descriptive_figures_for_section_5_5",
+  "inputs": {
+    "main": {
+      "path": "data/runs_main.csv",
+      "sha256": "7a77d6daa98a2cecaab39d52e709bdcafbe89d71dd2496794bb4ec51c0c304c4"
+    },
+    "low": {
+      "path": "data/runs_low_budget.csv",
+      "sha256": "ac3710251f7f73261030ffbe8b1961b64c86140bf199390b13a676bb059057e0"
+    }
+  },
+  "pairing": "algorithm + block, blocks 0-9; 10 pairs per technique",
+  "formula": "coverage_low - coverage_main, in percentage points",
+  "summary": "median of pairwise differences, not difference of campaign medians",
+  "display": {
+    "coverage": "10 observations/technique + boxplot, 1.5 IQR whiskers",
+    "paired": "10 differences/technique + median; common -32 to 23 pp scale",
+    "jitter": "categorical coordinate only; numerical values unchanged",
+    "layout": "7.2 x 2.55 inches, intended for two-column width",
+    "statistics": "descriptive plots; no new inference or significance markers"
+  },
+  "checks": {
+    "input_rows_main": 120,
+    "input_rows_low": 40,
+    "matched_pairs": 40,
+    "table_median_differences_match_1dp": true,
+    "source_csv_unchanged": true
+  },
+  "summaries": {
+    "RPC": {
+      "MIO": {
+        "n": 10,
+        "low_median": 88.30845771144278,
+        "low_q1": 86.94029850746267,
+        "low_q3": 88.55721393034825,
+        "main_matched_median": 88.55721393034825,
+        "median_paired_difference": -0.24875621890546995,
+        "negative": 5,
+        "zero": 5,
+        "positive": 0
+      },
+      "RANDOM": {
+        "n": 10,
+        "low_median": 88.55721393034825,
+        "low_q1": 88.55721393034825,
+        "low_q3": 88.55721393034825,
+        "main_matched_median": 88.55721393034825,
+        "median_paired_difference": 0.0,
+        "negative": 0,
+        "zero": 8,
+        "positive": 2
+      },
+      "SMARTS": {
+        "n": 10,
+        "low_median": 88.30845771144278,
+        "low_q1": 88.05970149253731,
+        "low_q3": 88.55721393034825,
+        "main_matched_median": 88.55721393034825,
+        "median_paired_difference": -0.24875621890546995,
+        "negative": 5,
+        "zero": 5,
+        "positive": 0
+      },
+      "WTS": {
+        "n": 10,
+        "low_median": 88.55721393034825,
+        "low_q1": 88.55721393034825,
+        "low_q3": 88.55721393034825,
+        "main_matched_median": 88.55721393034825,
+        "median_paired_difference": 0.0,
+        "negative": 0,
+        "zero": 10,
+        "positive": 0
+      }
+    },
+    "RPVC": {
+      "MIO": {
+        "n": 10,
+        "low_median": 61.36363636363637,
+        "low_q1": 58.52272727272727,
+        "low_q3": 66.28787878787878,
+        "main_matched_median": 79.16666666666666,
+        "median_paired_difference": -16.287878787878796,
+        "negative": 10,
+        "zero": 0,
+        "positive": 0
+      },
+      "RANDOM": {
+        "n": 10,
+        "low_median": 73.10606060606061,
+        "low_q1": 70.83333333333333,
+        "low_q3": 77.08333333333333,
+        "main_matched_median": 65.15151515151516,
+        "median_paired_difference": 7.575757575757571,
+        "negative": 0,
+        "zero": 0,
+        "positive": 10
+      },
+      "SMARTS": {
+        "n": 10,
+        "low_median": 76.51515151515152,
+        "low_q1": 75.18939393939394,
+        "low_q3": 77.27272727272727,
+        "main_matched_median": 80.68181818181819,
+        "median_paired_difference": -3.787878787878789,
+        "negative": 9,
+        "zero": 1,
+        "positive": 0
+      },
+      "WTS": {
+        "n": 10,
+        "low_median": 75.75757575757575,
+        "low_q1": 71.5909090909091,
+        "low_q3": 77.08333333333333,
+        "main_matched_median": 66.66666666666666,
+        "median_paired_difference": 3.787878787878789,
+        "negative": 0,
+        "zero": 0,
+        "positive": 10
+      }
+    },
+    "SCCC": {
+      "MIO": {
+        "n": 10,
+        "low_median": 84.21052631578947,
+        "low_q1": 82.23684210526315,
+        "low_q3": 86.1842105263158,
+        "main_matched_median": 92.10526315789474,
+        "median_paired_difference": -9.21052631578948,
+        "negative": 10,
+        "zero": 0,
+        "positive": 0
+      },
+      "RANDOM": {
+        "n": 10,
+        "low_median": 86.8421052631579,
+        "low_q1": 84.86842105263158,
+        "low_q3": 89.47368421052632,
+        "main_matched_median": 89.47368421052632,
+        "median_paired_difference": -2.6315789473684106,
+        "negative": 6,
+        "zero": 4,
+        "positive": 0
+      },
+      "SMARTS": {
+        "n": 10,
+        "low_median": 89.47368421052632,
+        "low_q1": 89.47368421052632,
+        "low_q3": 91.44736842105263,
+        "main_matched_median": 94.73684210526315,
+        "median_paired_difference": -3.94736842105263,
+        "negative": 10,
+        "zero": 0,
+        "positive": 0
+      },
+      "WTS": {
+        "n": 10,
+        "low_median": 88.15789473684211,
+        "low_q1": 86.8421052631579,
+        "low_q3": 89.47368421052632,
+        "main_matched_median": 89.47368421052632,
+        "median_paired_difference": -1.3157894736842053,
+        "negative": 5,
+        "zero": 5,
+        "positive": 0
+      }
+    },
+    "SCC": {
+      "MIO": {
+        "n": 10,
+        "low_median": 54.44444444444444,
+        "low_q1": 53.333333333333336,
+        "low_q3": 57.222222222222214,
+        "main_matched_median": 71.11111111111111,
+        "median_paired_difference": -17.777777777777775,
+        "negative": 10,
+        "zero": 0,
+        "positive": 0
+      },
+      "RANDOM": {
+        "n": 10,
+        "low_median": 61.111111111111114,
+        "low_q1": 60.0,
+        "low_q3": 62.22222222222222,
+        "main_matched_median": 64.44444444444444,
+        "median_paired_difference": -3.333333333333332,
+        "negative": 9,
+        "zero": 1,
+        "positive": 0
+      },
+      "SMARTS": {
+        "n": 10,
+        "low_median": 57.77777777777777,
+        "low_q1": 57.77777777777777,
+        "low_q3": 60.0,
+        "main_matched_median": 73.33333333333333,
+        "median_paired_difference": -13.333333333333343,
+        "negative": 10,
+        "zero": 0,
+        "positive": 0
+      },
+      "WTS": {
+        "n": 10,
+        "low_median": 61.111111111111114,
+        "low_q1": 60.0,
+        "low_q3": 62.22222222222222,
+        "main_matched_median": 64.44444444444444,
+        "median_paired_difference": -3.333333333333332,
+        "negative": 9,
+        "zero": 1,
+        "positive": 0
+      }
+    },
+    "RBPC": {
+      "MIO": {
+        "n": 10,
+        "low_median": 32.743362831858406,
+        "low_q1": 24.70501474926254,
+        "low_q3": 34.99262536873157,
+        "main_matched_median": 47.1976401179941,
+        "median_paired_difference": -18.289085545722724,
+        "negative": 10,
+        "zero": 0,
+        "positive": 0
+      },
+      "RANDOM": {
+        "n": 10,
+        "low_median": 45.13274336283186,
+        "low_q1": 44.83775811209439,
+        "low_q3": 45.42772861356932,
+        "main_matched_median": 46.017699115044245,
+        "median_paired_difference": -0.8849557522123881,
+        "negative": 9,
+        "zero": 1,
+        "positive": 0
+      },
+      "SMARTS": {
+        "n": 10,
+        "low_median": 36.65191740412979,
+        "low_q1": 33.70206489675516,
+        "low_q3": 40.3023598820059,
+        "main_matched_median": 51.76991150442478,
+        "median_paired_difference": -14.52802359882006,
+        "negative": 10,
+        "zero": 0,
+        "positive": 0
+      },
+      "WTS": {
+        "n": 10,
+        "low_median": 45.42772861356932,
+        "low_q1": 44.83775811209439,
+        "low_q3": 45.42772861356932,
+        "main_matched_median": 46.017699115044245,
+        "median_paired_difference": -0.589970501474923,
+        "negative": 8,
+        "zero": 1,
+        "positive": 1
+      }
+    }
+  },
+  "outputs": {
+    "fig-budget-differences-en.pdf": "4f649d2b0a8f390e7ef8076418d7a37da4e69398c2dec24eaad9cdad7328d941",
+    "fig-low-budget-coverage-en.png": "beab19e6afff4c1e5c61ed755dfeef2e526ec9d50ff684373a36a5e5fbf90c6e",
+    "fig-low-budget-coverage-en.pdf": "f2543b94bdb018416fa857424a03fc3e960062f46451b607ef6f34a70aa070dc",
+    "fig-budget-differences-en.png": "0ba59ad4ccf8d213379690a67e69891de5b1ad9a9f18b4b6f4dcc70f49941b14",
+    "fig-budget-differences-en.svg": "40fc4207e47de38251030026d8f632df0ac3e6364cb4c1c92533458a4867e2f7",
+    "fig-low-budget-coverage-en.svg": "115312111a289242310064694a828f14b4dd31b012e78132781872172e146d96",
+    "plotted-data.csv": "45cb204e46aad7203b6e10f9f166920b9bdbf9f618e84609639dfbe3900b02ce",
+    "fig-low-budget-coverage-pt.svg": "a94caa499375ccf7e473f2eac0676f4ace3c8cec25edd72f764e313ab69fdbc9",
+    "fig-budget-differences-pt.svg": "364663ba3c06adb0e00e318cce587be72c5a522f4e1c5fc2f5afb7c7913c531b",
+    "fig-low-budget-coverage-pt.pdf": "874b9ce0625128468192bdab8472b6fa3cb9d91c172497e62bcf98ec4d9101e3",
+    "fig-budget-differences-pt.png": "8b57f522620695227e03d88232359b245ce464d2d405b7927b2adf0a53f95039",
+    "fig-budget-differences-pt.pdf": "20eb4f9c5b2314ecbadf3b48513e18b6aad9a03ad6fc5cccc86955489b77e6e3",
+    "fig-low-budget-coverage-pt.png": "9b06b079a3008573af00a45830bda2de7a96b0be22c699b076664396016193d6"
+  }
+}

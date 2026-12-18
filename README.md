@@ -11,9 +11,9 @@ The package has two parts:
   campaign (30 blocks, 120 executions) and a low-budget campaign (10 blocks,
   40 executions), both with EvoMaster 6.2.0 against a local deployment of the
   API with fictitious records.
-- **Initial study (2025).** The original executions with EvoMaster 3.4.0
-  (RANDOM, WTS, and SMARTS), kept as they were. The paper reports them
-  recomputed with the corrected coverage tool.
+- **Pilot study (2025).** The original executions with EvoMaster 3.4.0
+  (RANDOM, WTS, and SMARTS), kept as they were. Their recomputation with
+  the corrected coverage tool is also retained in the package.
 
 ## Contents
 
@@ -23,9 +23,9 @@ The package has two parts:
 | `tool/configs/` | Campaign files of 2026 (`campaign-6.2.0.json`, `campaign-6.2.0-low-budget.json`), the EvoMaster configuration of 2026 with the API key removed (`em-campaigns-6.2.0.yaml`), and the 2025 setup |
 | `docs/reexecution-protocol.md` | Protocol of the 2026 campaigns, written before they started |
 | `analysis/jss-revision/` | Analysis of the revised evaluation: every number, table, and figure of the results (see its README) |
-| `analysis/` (top level) | Analysis of the initial study as first submitted |
+| `analysis/` (top level) | Analysis of the pilot study as first submitted |
 | `specification/` | The archived and the corrected OpenAPI specification (see its README) |
-| `results/official-run/` | Raw data of the initial study |
+| `results/official-run/` | Raw data of the pilot study |
 | `results/statistics/` | Aggregated results of the 2025 runs |
 | [10.5281/zenodo.24148473](https://doi.org/10.5281/zenodo.24148473) | Raw data of the 2026 campaigns, on Zenodo (see below) |
 
@@ -72,7 +72,7 @@ restriction.
 
 - **API keys.** The campaigns used API keys of the development environment,
   which are not public. They were replaced with `REDACTED_API_KEY` everywhere
-  they appeared: in the 76 affected files of the initial study, and in the
+  they appeared: in the 76 affected files of the pilot study, and in the
   published archives of the 2026 campaigns (generated tests, EvoMaster
   statistics and reports, extracted test data, and Laravel logs). The HTTP
   captures of 2026 never recorded the key. To re-execute a generated suite,
@@ -113,13 +113,13 @@ cd analysis/jss-revision
 ## Corrections to the coverage tool
 
 The revised paper measures coverage with a corrected version of the tool in
-`tool/`, which also recomputes the initial study
+`tool/`, which also recomputes the pilot study
 (`analysis/jss-revision/recompute_2025.py`). The corrections (commit
 `c58c91d`) are:
 
 - Request Parameter Coverage (RPC) now includes the declared header parameters
   and the request-body fields, and Request Parameter Value Coverage (RPVC) the
-  enum and boolean values of those inputs. For the initial study this adds 158
+  enum and boolean values of those inputs. For the pilot study this adds 158
   body fields (RPC: 43 to 201 elements) and 120 body values (RPVC: 12 to 132).
 - Status Code Class Coverage (SCCC) expects one success class (2XX) and one
   error class (any 4XX or 5XX response) per operation; the earlier version
@@ -129,7 +129,7 @@ The revised paper measures coverage with a corrected version of the tool in
   compared as text. A path parameter value was compared character by
   character; it is now compared as a whole.
 - Calls whose URL was built with `resolve_location(...)` were lost (130 SMARTS
-  calls in the initial study), query parameters sent with an empty value were
+  calls in the pilot study), query parameters sent with an empty value were
   dropped, and a `parameters` list declared on a path item stopped the
   extraction; all three are now handled.
 - Reading a nested response property now also covers the enclosing properties
@@ -137,7 +137,7 @@ The revised paper measures coverage with a corrected version of the tool in
 
 With the corrected tool, Path, Operation, and Status Code Coverage, and the
 required elements of Response Body Properties Coverage, still reproduce the
-published results of the initial study in all 30 of its runs. The tool's test
+published results of the pilot study in all 30 of its runs. The tool's test
 suite is in `tool/tests/`.
 
 ## Reproducing the 2026 campaigns
@@ -157,21 +157,28 @@ Before every execution, the runner restores a local deployment of the CMDE API
 against CMDE requires access to it and a valid key; against another API, the
 `environment` section of the campaign file and the reset step must be adapted.
 
-## Initial study (2025)
+<a id="initial-study-2025"></a>
+
+## Pilot study (2025)
+
+In this README and the paper, "pilot study" identifies the 2025 study. The
+other runs in the table below are labeled "trial run". The pre-campaign
+protocol retains its original wording, including its historical references
+to pilot executions.
 
 ### Which data is the official run
 
 The `results/statistics/` folder contains aggregated summaries from **4
 complete runs** (10 repetitions × 3 techniques each), performed on different
-dates. **Only one of them is the dataset of the initial study**, and it is the
+dates. **Only one of them is the dataset of the pilot study**, and it is the
 only one whose complete raw data is in `results/official-run/`:
 
 | Run | Configured `max_time` | Official dataset? | Raw data included? |
 |---|---|---|---|
-| `experiment-date-03-05-25-time-01-29-53-388` | 15m | No (pilot) | No (summary only) |
+| `experiment-date-03-05-25-time-01-29-53-388` | 15m | No (trial run) | No (summary only) |
 | **`experiment-date-03-05-25-time-21-29-51-725`** | **30m** | **Yes** | **Yes, `results/official-run/`** |
-| `experiment-date-05-05-25-time-00-15-46-626` | 20m | No (pilot) | No (summary only) |
-| `experiment-date-06-05-25-time-19-56-26-372` | 15m | No (pilot) | No (summary only) |
+| `experiment-date-05-05-25-time-00-15-46-626` | 20m | No (trial run) | No (summary only) |
+| `experiment-date-06-05-25-time-19-56-26-372` | 15m | No (trial run) | No (summary only) |
 
 `results/official-run/` holds the specification archived at the time of the
 experiment (`api-docs.json`, identical to `specification/archived/`), the
@@ -180,7 +187,9 @@ and 3 techniques, the generated tests (key redacted), EvoMaster's raw log
 (`execution_output.txt`), the coverage per criterion (`criteria_analyzed/`),
 the covered targets, and the extracted test data.
 
-### Reproducing the analysis of the initial study
+<a id="reproducing-the-analysis-of-the-initial-study"></a>
+
+### Reproducing the analysis of the pilot study
 
 `analysis/compute_statistics.py` and `analysis/generate_figures.py` reproduce
 the numbers and figures of the paper **as first submitted**, from
@@ -193,7 +202,7 @@ python compute_statistics.py    # prints every number of the first submission
 python generate_figures.py      # writes the figures to analysis/output/
 ```
 
-The revised paper reports the initial study recomputed with the corrected
+The package also includes the pilot study recomputed with the corrected
 coverage tool; `analysis/jss-revision/recompute_2025.py` does that
 recomputation. If the minimization-phase data
 (`results/statistics/minimization_analysis.csv`) needs to be regenerated from
@@ -207,7 +216,7 @@ the raw logs, run `python tool/analyze_minimization.py` first.
    ([EvoMaster options](https://github.com/WebFuzzing/EvoMaster/blob/master/docs/options.md)).
 2. Adjust `tool/configs/setup_experiment.json` with the algorithms and the
    number of repetitions.
-3. Download `evomaster.jar` (3.4.0 for the initial study) and place it in
+3. Download `evomaster.jar` (3.4.0 for the pilot study) and place it in
    `tool/`.
 4. Run with Docker (`docker compose up --build`) or locally
    (`python tool/main.py`, Python 3.8+ and Java 8).

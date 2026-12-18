@@ -1,0 +1,28 @@
+{
+  "status": "rendered_for_manuscript",
+  "source": "data/runs_main.csv",
+  "source_sha256": "7a77d6daa98a2cecaab39d52e709bdcafbe89d71dd2496794bb4ec51c0c304c4",
+  "executions": 120,
+  "executions_per_technique": 30,
+  "criteria": [
+    "RPVC",
+    "RBPC"
+  ],
+  "plotting": {
+    "x": "NT",
+    "y": "coverage_percent",
+    "point": "one execution",
+    "technique": "color and marker shape",
+    "jitter": false,
+    "fitted_lines": false,
+    "note": "Exact observations; coincident observations can overlap. Panel y-axis ranges differ."
+  },
+  "outputs": [
+    "output/rq2-figure/fig-rq2-correlation-pt.pdf",
+    "output/rq2-figure/fig-rq2-correlation-pt.svg",
+    "output/rq2-figure/fig-rq2-correlation-pt.png",
+    "output/rq2-figure/fig-rq2-correlation-en.pdf",
+    "output/rq2-figure/fig-rq2-correlation-en.svg",
+    "output/rq2-figure/fig-rq2-correlation-en.png"
+  ]
+}

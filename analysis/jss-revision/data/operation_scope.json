@@ -1,0 +1,773 @@
+{
+  "source": "specification/archived/api-docs.json",
+  "source_sha256": "1a91e156081ae31ec98eb247b8076a3fa07fb6963ea3295b1dbf20ed1fd18d33",
+  "counting": "Per-operation input and request-body field enumeration follows operation_inputs and request_body_fields in tool/coverage_criteria/common.py; local JSON references resolved before enumeration.",
+  "totals": {
+    "operations": 58,
+    "paths": 48,
+    "inputs": 351,
+    "body_fields": 213,
+    "evaluated_operations": 19,
+    "evaluated_paths": 14,
+    "evaluated_inputs": 201,
+    "evaluated_body_fields": 158,
+    "excluded_operations_without_body": 30,
+    "excluded_operations_with_body": 9
+  },
+  "operations": [
+    {
+      "method": "GET",
+      "path": "/v1/elegibilidades",
+      "tags": [
+        "Elegibilidade"
+      ],
+      "evaluated": false,
+      "input_count": 3,
+      "request_body_fields": 0,
+      "query_parameters": 3,
+      "path_parameters": 0,
+      "header_parameters": 0
+    },
+    {
+      "method": "GET",
+      "path": "/v1/elegibilidades/inep/{inep}",
+      "tags": [
+        "Elegibilidade"
+      ],
+      "evaluated": false,
+      "input_count": 4,
+      "request_body_fields": 0,
+      "query_parameters": 3,
+      "path_parameters": 1,
+      "header_parameters": 0
+    },
+    {
+      "method": "GET",
+      "path": "/v1/elegibilidades/{cpfNis}",
+      "tags": [
+        "Elegibilidade"
+      ],
+      "evaluated": false,
+      "input_count": 4,
+      "request_body_fields": 0,
+      "query_parameters": 3,
+      "path_parameters": 1,
+      "header_parameters": 0
+    },
+    {
+      "method": "GET",
+      "path": "/v1/estudantes",
+      "tags": [
+        "Estudantes"
+      ],
+      "evaluated": true,
+      "input_count": 5,
+      "request_body_fields": 0,
+      "query_parameters": 5,
+      "path_parameters": 0,
+      "header_parameters": 0
+    },
+    {
+      "method": "POST",
+      "path": "/v1/estudantes",
+      "tags": [
+        "Estudantes"
+      ],
+      "evaluated": true,
+      "input_count": 36,
+      "request_body_fields": 36,
+      "query_parameters": 0,
+      "path_parameters": 0,
+      "header_parameters": 0
+    },
+    {
+      "method": "GET",
+      "path": "/v1/estudantes/{cpfNis}",
+      "tags": [
+        "Estudantes"
+      ],
+      "evaluated": true,
+      "input_count": 1,
+      "request_body_fields": 0,
+      "query_parameters": 0,
+      "path_parameters": 1,
+      "header_parameters": 0
+    },
+    {
+      "method": "GET",
+      "path": "/v1/estudantes/lote/{id}",
+      "tags": [
+        "Estudantes"
+      ],
+      "evaluated": true,
+      "input_count": 4,
+      "request_body_fields": 0,
+      "query_parameters": 3,
+      "path_parameters": 1,
+      "header_parameters": 0
+    },
+    {
+      "method": "GET",
+      "path": "/v1/estudantes/lote/{id}/erros",
+      "tags": [
+        "Estudantes"
+      ],
+      "evaluated": true,
+      "input_count": 3,
+      "request_body_fields": 0,
+      "query_parameters": 2,
+      "path_parameters": 1,
+      "header_parameters": 0
+    },
+    {
+      "method": "GET",
+      "path": "/v1/estudantes/lote",
+      "tags": [
+        "Estudantes"
+      ],
+      "evaluated": true,
+      "input_count": 2,
+      "request_body_fields": 0,
+      "query_parameters": 2,
+      "path_parameters": 0,
+      "header_parameters": 0
+    },
+    {
+      "method": "POST",
+      "path": "/v1/estudantes/lote",
+      "tags": [
+        "Estudantes"
+      ],
+      "evaluated": true,
+      "input_count": 36,
+      "request_body_fields": 36,
+      "query_parameters": 0,
+      "path_parameters": 0,
+      "header_parameters": 0
+    },
+    {
+      "method": "PATCH",
+      "path": "/v1/estudantes/lote",
+      "tags": [
+        "Estudantes"
+      ],
+      "evaluated": true,
+      "input_count": 24,
+      "request_body_fields": 24,
+      "query_parameters": 0,
+      "path_parameters": 0,
+      "header_parameters": 0
+    },
+    {
+      "method": "GET",
+      "path": "/v1/estudantes/inep/{inep}",
+      "tags": [
+        "Estudantes"
+      ],
+      "evaluated": true,
+      "input_count": 6,
+      "request_body_fields": 0,
+      "query_parameters": 5,
+      "path_parameters": 1,
+      "header_parameters": 0
+    },
+    {
+      "method": "GET",
+      "path": "/v1/estudantes/solicitacoes-alteracoes",
+      "tags": [
+        "Estudantes"
+      ],
+      "evaluated": true,
+      "input_count": 4,
+      "request_body_fields": 0,
+      "query_parameters": 4,
+      "path_parameters": 0,
+      "header_parameters": 0
+    },
+    {
+      "method": "GET",
+      "path": "/v1/estudantes/validacao-cadastro",
+      "tags": [
+        "Estudantes"
+      ],
+      "evaluated": true,
+      "input_count": 3,
+      "request_body_fields": 0,
+      "query_parameters": 3,
+      "path_parameters": 0,
+      "header_parameters": 0
+    },
+    {
+      "method": "GET",
+      "path": "/v1/frequencia-mensal",
+      "tags": [
+        "Frequencia Mensal"
+      ],
+      "evaluated": false,
+      "input_count": 4,
+      "request_body_fields": 0,
+      "query_parameters": 4,
+      "path_parameters": 0,
+      "header_parameters": 0
+    },
+    {
+      "method": "GET",
+      "path": "/v1/frequencia-mensal/{cpfNis}",
+      "tags": [
+        "Frequencia Mensal"
+      ],
+      "evaluated": false,
+      "input_count": 1,
+      "request_body_fields": 0,
+      "query_parameters": 0,
+      "path_parameters": 1,
+      "header_parameters": 0
+    },
+    {
+      "method": "GET",
+      "path": "/v1/frequencia-mensal/inep/{inep}",
+      "tags": [
+        "Frequencia Mensal"
+      ],
+      "evaluated": false,
+      "input_count": 5,
+      "request_body_fields": 0,
+      "query_parameters": 4,
+      "path_parameters": 1,
+      "header_parameters": 0
+    },
+    {
+      "method": "GET",
+      "path": "/v1/frequencia-mensal/lote/{id}",
+      "tags": [
+        "Frequencia Mensal"
+      ],
+      "evaluated": false,
+      "input_count": 4,
+      "request_body_fields": 0,
+      "query_parameters": 3,
+      "path_parameters": 1,
+      "header_parameters": 0
+    },
+    {
+      "method": "GET",
+      "path": "/v1/frequencia-mensal/lote/{id}/erros",
+      "tags": [
+        "Frequencia Mensal"
+      ],
+      "evaluated": false,
+      "input_count": 3,
+      "request_body_fields": 0,
+      "query_parameters": 2,
+      "path_parameters": 1,
+      "header_parameters": 0
+    },
+    {
+      "method": "GET",
+      "path": "/v1/frequencia-mensal/lote",
+      "tags": [
+        "Frequencia Mensal"
+      ],
+      "evaluated": false,
+      "input_count": 2,
+      "request_body_fields": 0,
+      "query_parameters": 2,
+      "path_parameters": 0,
+      "header_parameters": 0
+    },
+    {
+      "method": "POST",
+      "path": "/v1/frequencia-mensal/lote",
+      "tags": [
+        "Frequencia Mensal"
+      ],
+      "evaluated": false,
+      "input_count": 6,
+      "request_body_fields": 6,
+      "query_parameters": 0,
+      "path_parameters": 0,
+      "header_parameters": 0
+    },
+    {
+      "method": "PATCH",
+      "path": "/v1/frequencia-mensal/lote",
+      "tags": [
+        "Frequencia Mensal"
+      ],
+      "evaluated": false,
+      "input_count": 7,
+      "request_body_fields": 7,
+      "query_parameters": 0,
+      "path_parameters": 0,
+      "header_parameters": 0
+    },
+    {
+      "method": "GET",
+      "path": "/v1/frequencia-mensal/faltantes/{anoReferencia}/{mesReferencia}",
+      "tags": [
+        "Frequencia Mensal"
+      ],
+      "evaluated": false,
+      "input_count": 4,
+      "request_body_fields": 0,
+      "query_parameters": 2,
+      "path_parameters": 2,
+      "header_parameters": 0
+    },
+    {
+      "method": "GET",
+      "path": "/v1/incentivos",
+      "tags": [
+        "Incentivos"
+      ],
+      "evaluated": false,
+      "input_count": 3,
+      "request_body_fields": 0,
+      "query_parameters": 3,
+      "path_parameters": 0,
+      "header_parameters": 0
+    },
+    {
+      "method": "GET",
+      "path": "/v1/incentivos/inep/{inep}",
+      "tags": [
+        "Incentivos"
+      ],
+      "evaluated": false,
+      "input_count": 4,
+      "request_body_fields": 0,
+      "query_parameters": 3,
+      "path_parameters": 1,
+      "header_parameters": 0
+    },
+    {
+      "method": "GET",
+      "path": "/v1/incentivos/{cpfNis}",
+      "tags": [
+        "Incentivos"
+      ],
+      "evaluated": false,
+      "input_count": 4,
+      "request_body_fields": 0,
+      "query_parameters": 3,
+      "path_parameters": 1,
+      "header_parameters": 0
+    },
+    {
+      "method": "GET",
+      "path": "/v1/matriculas/movimentar/lote",
+      "tags": [
+        "Matrícula"
+      ],
+      "evaluated": false,
+      "input_count": 2,
+      "request_body_fields": 0,
+      "query_parameters": 2,
+      "path_parameters": 0,
+      "header_parameters": 0
+    },
+    {
+      "method": "POST",
+      "path": "/v1/matriculas/movimentar/lote",
+      "tags": [
+        "Matrícula"
+      ],
+      "evaluated": false,
+      "input_count": 4,
+      "request_body_fields": 4,
+      "query_parameters": 0,
+      "path_parameters": 0,
+      "header_parameters": 0
+    },
+    {
+      "method": "PATCH",
+      "path": "/v1/matriculas/movimentar/lote",
+      "tags": [
+        "Matrícula"
+      ],
+      "evaluated": false,
+      "input_count": 3,
+      "request_body_fields": 3,
+      "query_parameters": 0,
+      "path_parameters": 0,
+      "header_parameters": 0
+    },
+    {
+      "method": "GET",
+      "path": "/v1/matriculas/movimentar/lote/{id}",
+      "tags": [
+        "Matrícula"
+      ],
+      "evaluated": false,
+      "input_count": 4,
+      "request_body_fields": 0,
+      "query_parameters": 3,
+      "path_parameters": 1,
+      "header_parameters": 0
+    },
+    {
+      "method": "GET",
+      "path": "/v1/matriculas/movimentar/lote/{id}/erros",
+      "tags": [
+        "Matrícula"
+      ],
+      "evaluated": false,
+      "input_count": 3,
+      "request_body_fields": 0,
+      "query_parameters": 2,
+      "path_parameters": 1,
+      "header_parameters": 0
+    },
+    {
+      "method": "GET",
+      "path": "/v1/matriculas/{codigoMatriculaSgp}",
+      "tags": [
+        "Matrícula"
+      ],
+      "evaluated": false,
+      "input_count": 1,
+      "request_body_fields": 0,
+      "query_parameters": 0,
+      "path_parameters": 1,
+      "header_parameters": 0
+    },
+    {
+      "method": "GET",
+      "path": "/v1/matriculas/lote",
+      "tags": [
+        "Matrícula"
+      ],
+      "evaluated": false,
+      "input_count": 2,
+      "request_body_fields": 0,
+      "query_parameters": 2,
+      "path_parameters": 0,
+      "header_parameters": 0
+    },
+    {
+      "method": "PATCH",
+      "path": "/v1/matriculas/lote",
+      "tags": [
+        "Matrícula"
+      ],
+      "evaluated": false,
+      "input_count": 11,
+      "request_body_fields": 11,
+      "query_parameters": 0,
+      "path_parameters": 0,
+      "header_parameters": 0
+    },
+    {
+      "method": "POST",
+      "path": "/v1/matriculas/confirmar-matriculas/lote",
+      "tags": [
+        "Matrícula"
+      ],
+      "evaluated": false,
+      "input_count": 1,
+      "request_body_fields": 1,
+      "query_parameters": 0,
+      "path_parameters": 0,
+      "header_parameters": 0
+    },
+    {
+      "method": "GET",
+      "path": "/v1/matriculas/lote/{id}",
+      "tags": [
+        "Matrícula"
+      ],
+      "evaluated": false,
+      "input_count": 4,
+      "request_body_fields": 0,
+      "query_parameters": 3,
+      "path_parameters": 1,
+      "header_parameters": 0
+    },
+    {
+      "method": "GET",
+      "path": "/v1/matriculas/lote/{id}/erros",
+      "tags": [
+        "Matrícula"
+      ],
+      "evaluated": false,
+      "input_count": 3,
+      "request_body_fields": 0,
+      "query_parameters": 2,
+      "path_parameters": 1,
+      "header_parameters": 0
+    },
+    {
+      "method": "GET",
+      "path": "/v1/matriculas/confirmar-matriculas/lote/{id}/erros",
+      "tags": [
+        "Matrícula"
+      ],
+      "evaluated": false,
+      "input_count": 3,
+      "request_body_fields": 0,
+      "query_parameters": 2,
+      "path_parameters": 1,
+      "header_parameters": 0
+    },
+    {
+      "method": "POST",
+      "path": "/v1/matriculas/movimentar/confirmar-conclusao/lote",
+      "tags": [
+        "Matrícula"
+      ],
+      "evaluated": false,
+      "input_count": 1,
+      "request_body_fields": 1,
+      "query_parameters": 0,
+      "path_parameters": 0,
+      "header_parameters": 0
+    },
+    {
+      "method": "GET",
+      "path": "/v1/matriculas/movimentar/confirmar-conclusao/lote/{id}/erros",
+      "tags": [
+        "Matrícula"
+      ],
+      "evaluated": false,
+      "input_count": 3,
+      "request_body_fields": 0,
+      "query_parameters": 2,
+      "path_parameters": 1,
+      "header_parameters": 0
+    },
+    {
+      "method": "GET",
+      "path": "/v1/matriculas/movimentar/confirmar-conclusao/lote/{id}",
+      "tags": [
+        "Matrícula"
+      ],
+      "evaluated": false,
+      "input_count": 4,
+      "request_body_fields": 0,
+      "query_parameters": 3,
+      "path_parameters": 1,
+      "header_parameters": 0
+    },
+    {
+      "method": "PATCH",
+      "path": "/v1/matriculas/movimentar/reativar/lote",
+      "tags": [
+        "Matrícula"
+      ],
+      "evaluated": false,
+      "input_count": 2,
+      "request_body_fields": 2,
+      "query_parameters": 0,
+      "path_parameters": 0,
+      "header_parameters": 0
+    },
+    {
+      "method": "GET",
+      "path": "/v1/matriculas/movimentar/reativar/lote/{id}/erros",
+      "tags": [
+        "Matrícula"
+      ],
+      "evaluated": false,
+      "input_count": 3,
+      "request_body_fields": 0,
+      "query_parameters": 2,
+      "path_parameters": 1,
+      "header_parameters": 0
+    },
+    {
+      "method": "GET",
+      "path": "/v1/matriculas/movimentar/reativar/lote/{id}",
+      "tags": [
+        "Matrícula"
+      ],
+      "evaluated": false,
+      "input_count": 4,
+      "request_body_fields": 0,
+      "query_parameters": 3,
+      "path_parameters": 1,
+      "header_parameters": 0
+    },
+    {
+      "method": "GET",
+      "path": "/v1/matriculas/confirmar-matriculas/lote/{id}",
+      "tags": [
+        "Matrícula"
+      ],
+      "evaluated": false,
+      "input_count": 4,
+      "request_body_fields": 0,
+      "query_parameters": 3,
+      "path_parameters": 1,
+      "header_parameters": 0
+    },
+    {
+      "method": "GET",
+      "path": "/v1/matriculas/inativas-com-frequencias/lote/{id}",
+      "tags": [
+        "Matrícula"
+      ],
+      "evaluated": false,
+      "input_count": 4,
+      "request_body_fields": 0,
+      "query_parameters": 3,
+      "path_parameters": 1,
+      "header_parameters": 0
+    },
+    {
+      "method": "GET",
+      "path": "/v1/matriculas/inativas-com-frequencias/lote/{id}/erros",
+      "tags": [
+        "Matrícula"
+      ],
+      "evaluated": false,
+      "input_count": 3,
+      "request_body_fields": 0,
+      "query_parameters": 2,
+      "path_parameters": 1,
+      "header_parameters": 0
+    },
+    {
+      "method": "POST",
+      "path": "/v1/matriculas/inativas-com-frequencias/lote",
+      "tags": [
+        "Matrícula"
+      ],
+      "evaluated": false,
+      "input_count": 20,
+      "request_body_fields": 20,
+      "query_parameters": 0,
+      "path_parameters": 0,
+      "header_parameters": 0
+    },
+    {
+      "method": "GET",
+      "path": "/v1/profissionais/lote",
+      "tags": [
+        "Profissionais da Educação"
+      ],
+      "evaluated": true,
+      "input_count": 2,
+      "request_body_fields": 0,
+      "query_parameters": 2,
+      "path_parameters": 0,
+      "header_parameters": 0
+    },
+    {
+      "method": "POST",
+      "path": "/v1/profissionais/lote",
+      "tags": [
+        "Profissionais da Educação"
+      ],
+      "evaluated": true,
+      "input_count": 31,
+      "request_body_fields": 31,
+      "query_parameters": 0,
+      "path_parameters": 0,
+      "header_parameters": 0
+    },
+    {
+      "method": "GET",
+      "path": "/v1/profissionais",
+      "tags": [
+        "Profissionais da Educação"
+      ],
+      "evaluated": true,
+      "input_count": 2,
+      "request_body_fields": 0,
+      "query_parameters": 2,
+      "path_parameters": 0,
+      "header_parameters": 0
+    },
+    {
+      "method": "POST",
+      "path": "/v1/profissionais",
+      "tags": [
+        "Profissionais da Educação"
+      ],
+      "evaluated": true,
+      "input_count": 31,
+      "request_body_fields": 31,
+      "query_parameters": 0,
+      "path_parameters": 0,
+      "header_parameters": 0
+    },
+    {
+      "method": "GET",
+      "path": "/v1/profissionais/{cpf}",
+      "tags": [
+        "Profissionais da Educação"
+      ],
+      "evaluated": true,
+      "input_count": 1,
+      "request_body_fields": 0,
+      "query_parameters": 0,
+      "path_parameters": 1,
+      "header_parameters": 0
+    },
+    {
+      "method": "GET",
+      "path": "/v1/profissionais/inep/{inep}",
+      "tags": [
+        "Profissionais da Educação"
+      ],
+      "evaluated": true,
+      "input_count": 3,
+      "request_body_fields": 0,
+      "query_parameters": 2,
+      "path_parameters": 1,
+      "header_parameters": 0
+    },
+    {
+      "method": "GET",
+      "path": "/v1/profissionais/lote/{id}",
+      "tags": [
+        "Profissionais da Educação"
+      ],
+      "evaluated": true,
+      "input_count": 4,
+      "request_body_fields": 0,
+      "query_parameters": 3,
+      "path_parameters": 1,
+      "header_parameters": 0
+    },
+    {
+      "method": "GET",
+      "path": "/v1/profissionais/lote/{id}/erros",
+      "tags": [
+        "Profissionais da Educação"
+      ],
+      "evaluated": true,
+      "input_count": 3,
+      "request_body_fields": 0,
+      "query_parameters": 2,
+      "path_parameters": 1,
+      "header_parameters": 0
+    },
+    {
+      "method": "GET",
+      "path": "/v1/unidades-de-ensino",
+      "tags": [
+        "Unidade de Ensino"
+      ],
+      "evaluated": false,
+      "input_count": 2,
+      "request_body_fields": 0,
+      "query_parameters": 2,
+      "path_parameters": 0,
+      "header_parameters": 0
+    },
+    {
+      "method": "GET",
+      "path": "/v1/unidades-de-ensino/{id}",
+      "tags": [
+        "Unidade de Ensino"
+      ],
+      "evaluated": false,
+      "input_count": 1,
+      "request_body_fields": 0,
+      "query_parameters": 0,
+      "path_parameters": 1,
+      "header_parameters": 0
+    }
+  ]
+}

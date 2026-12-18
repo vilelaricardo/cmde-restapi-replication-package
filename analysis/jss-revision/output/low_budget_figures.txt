@@ -1,0 +1,7 @@
+{
+  "output": "output/low-budget-figures",
+  "pdfs": 4,
+  "pngs": 4,
+  "matched_pairs": 40,
+  "verification": "passed"
+}

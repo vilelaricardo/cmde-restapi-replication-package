@@ -1,0 +1,1 @@
+{"output": "output/rq2-figure", "files": 6}

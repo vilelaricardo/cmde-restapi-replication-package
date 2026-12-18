@@ -21,4 +21,6 @@ $PY block_sensitivity.py runs_low_budget.csv  > output/block_sensitivity_low_bud
 $PY rpvc_post_low_budget.py                   > output/rpvc_post_low_budget.txt
 $PY excluded_operations.py                    > output/excluded_operations.txt
 $PY coverage_figure.py                        > output/coverage_figure.txt
+$PY rq2_figure.py --input data/runs_main.csv --output output/rq2-figure > output/rq2_figure.txt
+$PY low_budget_figures.py --data data --output output/low-budget-figures > output/low_budget_figures.txt
 echo done
